@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Восстание AI · Город грёз</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <canvas id="world" aria-label="Городская улица"></canvas>
+  <div id="hud" hidden>
+    <div id="danger"></div>
+    <div id="match">
+      <div>Волна <strong id="wave">1</strong></div>
+      <div>Врагов <strong id="left">3</strong></div>
+      <div>Счёт <strong id="score">0</strong></div>
+    </div>
+    <div id="boss" hidden><span></span><div></div></div>
+    <div id="announcement"></div>
+    <div id="bonus"></div>
+    <div id="vitals">
+      <div class="stat armor"><span>Броня</span><strong id="armor">100</strong><div><div></div></div></div>
+      <div class="stat health"><span>Здоровье</span><strong id="health">100</strong><div><div></div></div></div>
+    </div>
+    <div id="grenades"><kbd>G</kbd>Гранаты <strong>2</strong></div>
+    <div id="crosshair"><span></span><span></span><span></span><span></span></div>
+    <div id="marker" hidden></div>
+    <div id="reload" hidden>
+      <span></span>
+      <div><div id="progress"></div></div>
+    </div>
+    <div id="weapon">
+      <div id="weapon-name"></div>
+      <div id="rounds"><strong></strong><span> / 30</span></div>
+      <div id="ammo-track"><div id="ammo"></div></div>
+    </div>
+  </div>
+  <main>
+    <section>
+      <header><i></i>Восстание AI</header>
+      <h1>Город<br><span>грёз</span></h1>
+      <div id="result" hidden>
+        <h2>Поражение</h2>
+        <dl>
+          <div><dt>Счёт</dt><dd id="total"></dd></div>
+          <div><dt>Рекорд</dt><dd id="record"></dd></div>
+          <div><dt>Волна</dt><dd id="last-wave"></dd></div>
+          <div><dt>Уничтожено роботов</dt><dd id="kills"></dd></div>
+        </dl>
+      </div>
+      <h2 id="instructions">Управление</h2>
+      <div id="controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>Движение</div>
+        <div><kbd>Мышь</kbd>Обзор</div>
+        <div><kbd>Shift</kbd>Бег</div>
+        <div><kbd>ПКМ</kbd>Прицел</div>
+        <div><kbd>Пробел</kbd>Прыжок</div>
+        <div><kbd>R</kbd>Перезарядка</div>
+        <div><kbd>Ctrl</kbd>Присесть</div>
+        <div><kbd>1</kbd><kbd>2</kbd><kbd>↕</kbd>Смена оружия</div>
+        <div><kbd>Esc</kbd>Пауза</div>
+        <div><kbd>ЛКМ</kbd>Стрельба</div>
+        <div><kbd>G</kbd>Бросить гранату</div>
+      </div>
+      <div class="volume">
+        <label for="volume">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>
+            <path d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12"/>
+          </svg>
+          Громкость
+        </label>
+        <input id="volume" type="range" min="0" max="100" step="1" value="60">
+        <output id="volume-level" for="volume">60%</output>
+      </div>
+      <button disabled><b></b><span>Загрузка…</span><small>Enter ↵</small></button>
+      <p role="status">Выживайте в волнах атак. Каждая пятая волна — босс.</p>
+    </section>
+  </main>
+  <script type="module">
+    import('./js/main.js').catch(error => {
+      console.error(error);
+      document.querySelector('button span').textContent = 'Ошибка запуска';
+      document.querySelector('p').textContent =
+        'Проверьте подключение к CDN, поддержку WebGL 2 и запуск через локальный сервер.';
+    });
+  </script>
+</body>
+</html>
