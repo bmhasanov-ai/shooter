@@ -11,7 +11,19 @@
   </script>
 </head>
 <body>
-  <canvas id="world" aria-label="Городская улица"></canvas>
+  <div id="pc-only" hidden>
+    <div role="status">
+      <svg aria-hidden="true" viewBox="0 0 96 44" fill="none" stroke="currentColor" stroke-width="2.5">
+        <rect x="2" y="8" width="60" height="32" rx="4"/>
+        <path d="M9 16h46M9 24h46" stroke-dasharray="5 3.2"/>
+        <path d="M17 32h30"/>
+        <rect x="72" y="3" width="22" height="37" rx="11"/>
+        <path d="M83 10v7" stroke-linecap="round"/>
+      </svg>
+      Требуется клавиатура и мышь. <strong>Зайдите с ПК</strong>
+    </div>
+  </div>
+  <canvas id="world" aria-label="Городская улица" hidden></canvas>
   <div id="hud" hidden>
     <div id="danger"></div>
     <div id="match">
@@ -39,7 +51,7 @@
       <div id="ammo-track"><div id="ammo"></div></div>
     </div>
   </div>
-  <main>
+  <main hidden>
     <section>
       <header><i></i>Восстание AI</header>
       <h1>Город<br><span>грёз</span></h1>
@@ -82,12 +94,24 @@
     </section>
   </main>
   <script type="module">
-    import('./js/main.js').catch(error => {
-      console.error(error);
-      document.querySelector('button span').textContent = 'Ошибка запуска';
-      document.querySelector('p').textContent =
-        'Проверьте подключение к CDN, поддержку WebGL 2 и запуск через локальный сервер.';
-    });
+    // Use the physical screen size in CSS pixels, not the desktop window width.
+    const smallTouchScreen = Math.min(screen.width, screen.height) <= 600 &&
+      matchMedia('(pointer: coarse) and (hover: none)').matches;
+    const phone = navigator.userAgentData?.mobile ||
+      /Android.*Mobile|iPhone|iPod|Windows Phone/i.test(navigator.userAgent) || smallTouchScreen;
+
+    if (phone) {
+      document.getElementById('pc-only').hidden = false;
+    } else {
+      document.getElementById('world').hidden = false;
+      document.querySelector('main').hidden = false;
+      import('./js/main.js').catch(error => {
+        console.error(error);
+        document.querySelector('button span').textContent = 'Ошибка запуска';
+        document.querySelector('p').textContent =
+          'Проверьте подключение к CDN, поддержку WebGL 2 и запуск через локальный сервер.';
+      });
+    }
   </script>
 </body>
 </html>
